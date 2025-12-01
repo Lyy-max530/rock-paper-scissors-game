@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VR心理战石头剪刀布游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>VR心理战石头剪刀布</h1>
+            <div class="ai-personality">
+                <span>AI性格:</span>
+                <select id="personality-select">
+                    <option value="balanced">均衡型</option>
+                    <option value="conservative">保守型</option>
+                    <option value="aggressive">激进型</option>
+                    <option value="mimic">模仿型</option>
+                </select>
+            </div>
+        </header>
+
+        <main class="game-main">
+            <section class="game-board">
+                <div class="player-area">
+                    <div class="player-choice" id="player-choice">
+                        <div class="choice-icon" id="player-icon">?</div>
+                        <p>你的选择</p>
+                    </div>
+                    <div class="choices-container">
+                        <button class="choice-btn rock-btn" data-choice="rock">
+                            <span class="icon">✊</span>
+                            <span>石头</span>
+                        </button>
+                        <button class="choice-btn paper-btn" data-choice="paper">
+                            <span class="icon">✋</span>
+                            <span>布</span>
+                        </button>
+                        <button class="choice-btn scissors-btn" data-choice="scissors">
+                            <span class="icon">✌️</span>
+                            <span>剪刀</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="vs-section">
+                    <div class="vs-text">VS</div>
+                    <div class="result-text" id="result-text">准备开始</div>
+                </div>
+
+                <div class="ai-area">
+                    <div class="ai-choice" id="ai-choice">
+                        <div class="choice-icon" id="ai-icon">?</div>
+                        <p>AI选择</p>
+                    </div>
+                    <div class="ai-analysis" id="ai-analysis">
+                        <h3>AI分析</h3>
+                        <div class="probability-bars">
+                            <div class="probability-bar">
+                                <span>石头:</span>
+                                <div class="bar-container">
+                                    <div class="bar rock-bar" id="rock-prob" style="width: 33%"></div>
+                                </div>
+                                <span id="rock-percent">33%</span>
+                            </div>
+                            <div class="probability-bar">
+                                <span>布:</span>
+                                <div class="bar-container">
+                                    <div class="bar paper-bar" id="paper-prob" style="width: 33%"></div>
+                                </div>
+                                <span id="paper-percent">33%</span>
+                            </div>
+                            <div class="probability-bar">
+                                <span>剪刀:</span>
+                                <div class="bar-container">
+                                    <div class="bar scissors-bar" id="scissors-prob" style="width: 34%"></div>
+                                </div>
+                                <span id="scissors-percent">34%</span>
+                            </div>
+                        </div>
+                        <div class="ai-hint" id="ai-hint">
+                            <p>提示: 观察AI的模式并做出策略性选择</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="stats-section">
+                <div class="score-board">
+                    <div class="score-item">
+                        <span class="score-label">玩家胜利</span>
+                        <span class="score-value" id="player-wins">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">平局</span>
+                        <span class="score-value" id="ties">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">AI胜利</span>
+                        <span class="score-value" id="ai-wins">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">总局数</span>
+                        <span class="score-value" id="total-rounds">0</span>
+                    </div>
+                </div>
+                <button class="reset-btn" id="reset-btn">重置游戏</button>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
